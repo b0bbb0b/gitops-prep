@@ -1,0 +1,8 @@
+stages: [validate]
+
+validate-manifests:
+  stage: validate
+  image: python:3.12-slim
+  script:
+    - pip install --quiet pyyaml
+    - python scripts/check_manifests.py envs/
